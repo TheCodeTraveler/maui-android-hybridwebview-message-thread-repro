@@ -21,11 +21,11 @@ The web page sends a message as soon as it loads, and the handler sets a `Label`
 
 | Case | What the handler does | Android | iOS | Windows |
 | --- | --- | --- | --- | --- |
-| `label` | Sets `Label.Text` | **Crashes** | Works | <WINDOWS: from CI> |
-| `alert` | Awaits `DisplayAlertAsync`, as the .NET MAUI docs sample does | **Crashes** | Works | <WINDOWS: from CI> |
-| `control` | Only writes to the log | Works | Works | <WINDOWS: from CI> |
-| `workaround` | Sets `Label.Text` inside `Dispatcher.Dispatch` | Works | Works | <WINDOWS: from CI> |
-| `alert-workaround` | Awaits `Dispatcher.DispatchAsync(() => DisplayAlertAsync(...))` | Works | Works | <WINDOWS: from CI> |
+| `label` | Sets `Label.Text` | **Crashes** | Works | see CI |
+| `alert` | Awaits `DisplayAlertAsync`, as the .NET MAUI docs sample does | **Crashes** | Works | see CI |
+| `control` | Only writes to the log | Works | Works | see CI |
+| `workaround` | Sets `Label.Text` inside `Dispatcher.Dispatch` | Works | Works | see CI |
+| `alert-workaround` | Awaits `Dispatcher.DispatchAsync(() => DisplayAlertAsync(...))` | Works | Works | see CI |
 
 The log line `RECEIVED mainThread=` shows the thread: `False` on Android, `True` on iOS.
 
@@ -40,4 +40,4 @@ Use `-r android-x64` for an x64 emulator.
 
 Versions: .NET SDK 11.0.100, workload set 11.0.100.1, Microsoft.Maui.Controls 11.0.20. Android API 36.1 emulator, iOS 27.2 simulator.
 
-<CI_RUN_URL>
+https://github.com/TheCodeTraveler/maui-android-hybridwebview-message-thread-repro/actions
