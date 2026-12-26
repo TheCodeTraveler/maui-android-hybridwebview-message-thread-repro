@@ -1,5 +1,7 @@
 # .NET MAUI: `HybridWebView.RawMessageReceived` is raised on a background thread on Android
 
+Reported as [dotnet/maui#42498](https://github.com/dotnet/maui/issues/42498).
+
 ```csharp
 webView.RawMessageReceived += (_, e) => status.Text = e.Message; // crashes on Android
 ```
@@ -21,11 +23,11 @@ The web page sends a message as soon as it loads, and the handler sets a `Label`
 
 | Case | What the handler does | Android | iOS | Windows |
 | --- | --- | --- | --- | --- |
-| `label` | Sets `Label.Text` | **Crashes** | Works | see CI |
-| `alert` | Awaits `DisplayAlertAsync`, as the .NET MAUI docs sample does | **Crashes** | Works | see CI |
-| `control` | Only writes to the log | Works | Works | see CI |
-| `workaround` | Sets `Label.Text` inside `Dispatcher.Dispatch` | Works | Works | see CI |
-| `alert-workaround` | Awaits `Dispatcher.DispatchAsync(() => DisplayAlertAsync(...))` | Works | Works | see CI |
+| `label` | Sets `Label.Text` | **Crashes** | Works | Works |
+| `alert` | Awaits `DisplayAlertAsync`, as the .NET MAUI docs sample does | **Crashes** | Works | Works |
+| `control` | Only writes to the log | Works | Works | Works |
+| `workaround` | Sets `Label.Text` inside `Dispatcher.Dispatch` | Works | Works | Works |
+| `alert-workaround` | Awaits `Dispatcher.DispatchAsync(() => DisplayAlertAsync(...))` | Works | Works | Works |
 
 The log line `RECEIVED mainThread=` shows the thread: `False` on Android, `True` on iOS.
 
@@ -40,4 +42,4 @@ Use `-r android-x64` for an x64 emulator.
 
 Versions: .NET SDK 11.0.100, workload set 11.0.100.1, Microsoft.Maui.Controls 11.0.20. Android API 36.1 emulator, iOS 27.2 simulator.
 
-https://github.com/TheCodeTraveler/maui-android-hybridwebview-message-thread-repro/actions
+[CI run with these results](https://github.com/TheCodeTraveler/maui-android-hybridwebview-message-thread-repro/actions/runs/51906076636) (Windows: `windows-latest`, Windows Server 2025)
