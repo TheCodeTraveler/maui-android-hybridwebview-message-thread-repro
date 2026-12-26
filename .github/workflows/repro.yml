@@ -84,7 +84,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { leg: bug, cases: label alert }
+          - { leg: clean, cases: label alert }
           - { leg: control, cases: control }
           - { leg: workaround, cases: workaround alert-workaround }
     steps:
@@ -128,7 +128,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { leg: bug, cases: label alert }
+          - { leg: clean, cases: label alert }
           - { leg: control, cases: control }
           - { leg: workaround, cases: workaround alert-workaround }
     steps:
