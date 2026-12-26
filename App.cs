@@ -16,7 +16,7 @@ public class App : Application
 public class WebPage : ContentPage
 {
 	readonly string _reproCase;
-	readonly Label _status = new() { Text = "Waiting for the web page. If the app closes now, you have reproduced the crash." };
+	readonly Label _status = new() { Text = "Waiting for the web page. If the app closes by itself, you have reproduced the crash." };
 
 	public WebPage(string reproCase)
 	{
@@ -30,6 +30,7 @@ public class WebPage : ContentPage
 			"alert" => ShowAlert,
 			"control" => OnlyLog,
 			"workaround" => SetLabelTextOnMainThread,
+			"alert-workaround" => ShowAlertOnMainThread,
 			_ => throw new ArgumentException($"Unknown case: {reproCase}")
 		};
 
@@ -76,6 +77,13 @@ public class WebPage : ContentPage
 			_status.Text = $"The web page says: {e.Message}";
 			LogDone();
 		});
+	}
+
+	async void ShowAlertOnMainThread(object? sender, HybridWebViewRawMessageReceivedEventArgs e)
+	{
+		LogThread();
+		await Dispatcher.DispatchAsync(() => DisplayAlertAsync("Raw Message Received", e.Message, "OK"));
+		LogDone();
 	}
 
 	void LogThread() => ReproLog.Write($"case={_reproCase} RECEIVED mainThread={MainThread.IsMainThread}");
